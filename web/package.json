@@ -1,0 +1,27 @@
+{
+  "name": "pbpb-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@mantine/core": "9.9.1",
+    "@mantine/hooks": "9.9.1",
+    "@tabler/icons-react": "3.59.0",
+    "asciinema-player": "3.19.0",
+    "highlight.js": "11.13.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}

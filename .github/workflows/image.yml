@@ -1,0 +1,32 @@
+name: Publish Docker image
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: ghcr-master
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@v4
+        if: ${{ !env.ACT }}
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish
+        env:
+          IMAGE: ghcr.io/${{ github.event.repository.full_name }}
+          COMMIT: ${{ github.event.after }}
+        run: |
+          image=${IMAGE,,}
+          docker buildx build --platform linux/amd64 \
+            --tag "$image:sha-$COMMIT" --tag "$image:latest" \
+            ${{ env.ACT && '--network=host --load' || '--push' }} .

@@ -1,0 +1,35 @@
+[package]
+name = "pbpb"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+ammonia = "4.2.6"
+anyhow = "1.0.105"
+axum = "0.8.9"
+base64 = "0.23.1"
+comrak = { version = "1.4.0", default-features = false }
+futures-util = "0.3.34"
+include_dir = "0.7.4"
+mime_guess = "2.0.5"
+multer = "3.1.0"
+percent-encoding = "2.3.2"
+rst_parser = "0.5.0"
+rst_renderer = "0.5.0"
+sea-orm = { version = "2.0.4", default-features = false, features = ["sqlx-sqlite", "runtime-tokio", "macros"] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["sqlx-sqlite", "runtime-tokio"] }
+serde_json = "1.0.157"
+serde_urlencoded = "0.7.1"
+sha1 = "0.11.0"
+tempfile = "3.27.0"
+time = { version = "0.3.55", features = ["formatting", "parsing"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "net", "fs", "io-util", "signal", "sync", "time"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+tower-http = { version = "0.7.1", features = ["cors"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4"] }
+yaml_serde = "0.10.7"

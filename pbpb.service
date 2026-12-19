@@ -1,0 +1,27 @@
+[Unit]
+Description=pbpb paste service
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=pbpb
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/pbpb
+EnvironmentFile=-/etc/default/pbpb
+ExecStart=/usr/local/bin/pbpb
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
